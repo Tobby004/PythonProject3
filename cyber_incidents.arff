@@ -1,0 +1,165 @@
+@relation cyber_incidents
+
+@attribute attack_type {phishing,ransomware,insider,ddos,malware,supply_chain}
+@attribute malware_detected {yes,no}
+@attribute suspicious_email {yes,no}
+@attribute lateral_movement {yes,no}
+@attribute attack_source {internal,external,unknown}
+@attribute hosts_affected numeric
+@attribute critical_server {yes,no}
+@attribute cloud_systems {yes,no}
+@attribute downtime_gt_2h {yes,no}
+@attribute customer_services {yes,no}
+@attribute data_type {none,PII,PHI,PCI,trade_secrets}
+@attribute exfiltration {yes,no}
+@attribute encryption {none,some,widespread}
+@attribute db_compromised {yes,no}
+@attribute backup_affected {yes,no}
+@attribute user_compromised {yes,no}
+@attribute admin_compromised {yes,no}
+@attribute domain_admin {yes,no}
+@attribute priv_escalation_tool {yes,no}
+@attribute mfa_bypass {yes,no}
+@attribute containment {yes,no}
+@attribute time_to_containment {lt_1h,h1_6,h6_24,gt_24h}
+@attribute forensic_logging {yes,no}
+@attribute detection_source {SOC,IDS,EDR,none}
+@attribute law_enforcement {yes,no}
+@attribute financial_loss {lt_10k,_10k_100k,_100k_1m,gt_1m}
+@attribute regulatory_fine {yes,no}
+@attribute customer_trust {yes,no}
+@attribute ip_stolen {yes,no}
+@attribute dr_plan_triggered {yes,no}
+@attribute attack_targeting {targeted,opportunistic}
+@attribute larger_campaign {yes,no}
+@attribute actor_identified {state,criminal,insider,unknown}
+@attribute seen_before {yes,no}
+@attribute zero_day {yes,no}
+@attribute social_engineering {yes,no}
+@attribute vendor_involved {yes,no}
+@attribute supply_chain {yes,no}
+@attribute logs_tampered {yes,no}
+@attribute detected_by {internal,external}
+@attribute severity {low,medium,high,critical}
+
+@data
+supply_chain,yes,yes,no,internal,5,yes,yes,yes,no,none,yes,none,yes,yes,yes,yes,no,yes,no,no,lt_1h,yes,none,no,_100k_1m,yes,yes,no,yes,targeted,no,state,no,no,no,yes,no,yes,external,high
+phishing,no,no,yes,unknown,1,yes,yes,no,yes,PII,yes,some,no,no,no,yes,no,no,yes,no,lt_1h,yes,IDS,yes,gt_1m,no,no,yes,no,targeted,yes,state,no,no,no,yes,yes,no,internal,critical
+supply_chain,no,no,no,internal,10,yes,yes,no,no,trade_secrets,no,some,yes,yes,no,yes,yes,yes,yes,yes,gt_24h,yes,none,no,gt_1m,no,yes,yes,no,opportunistic,yes,insider,no,yes,no,yes,no,yes,internal,high
+supply_chain,no,yes,yes,external,200,yes,yes,no,no,none,yes,some,no,yes,yes,yes,yes,yes,no,yes,h1_6,yes,none,yes,_100k_1m,no,yes,yes,no,opportunistic,no,unknown,no,yes,yes,yes,yes,no,internal,critical
+malware,yes,yes,yes,internal,100,yes,yes,yes,yes,PHI,yes,widespread,yes,no,no,yes,yes,no,yes,no,gt_24h,yes,SOC,yes,gt_1m,no,no,no,no,targeted,yes,state,no,no,yes,yes,yes,yes,external,critical
+ransomware,no,yes,no,external,5,yes,no,yes,yes,trade_secrets,yes,none,yes,yes,no,no,no,yes,no,yes,h1_6,no,SOC,no,_100k_1m,no,no,no,no,targeted,yes,insider,yes,yes,yes,no,yes,yes,external,high
+malware,yes,yes,yes,internal,1,yes,yes,no,yes,trade_secrets,yes,widespread,yes,yes,no,no,no,yes,no,yes,h6_24,no,IDS,no,gt_1m,no,yes,yes,no,targeted,yes,criminal,no,yes,no,yes,yes,no,external,high
+ransomware,no,no,yes,unknown,200,no,yes,yes,no,none,yes,widespread,yes,no,no,yes,no,yes,no,no,h6_24,yes,SOC,no,_100k_1m,yes,yes,no,yes,opportunistic,yes,unknown,no,yes,yes,yes,yes,yes,external,critical
+malware,yes,no,yes,internal,10,no,yes,no,yes,PII,yes,some,no,yes,yes,yes,yes,no,yes,yes,h6_24,no,IDS,no,_10k_100k,yes,no,yes,no,targeted,yes,unknown,no,no,yes,yes,yes,yes,external,critical
+insider,no,yes,no,external,100,no,no,yes,yes,PHI,yes,widespread,no,yes,yes,no,no,no,no,yes,gt_24h,yes,EDR,yes,gt_1m,yes,yes,no,no,targeted,no,insider,yes,no,no,no,no,no,external,critical
+malware,yes,yes,no,unknown,20,yes,no,no,yes,PHI,no,none,no,no,no,no,no,yes,no,yes,lt_1h,no,EDR,yes,_10k_100k,no,yes,yes,yes,targeted,yes,criminal,no,yes,no,no,yes,no,external,medium
+ddos,yes,yes,yes,internal,200,no,yes,yes,no,none,yes,none,no,yes,no,no,no,no,no,yes,gt_24h,no,EDR,yes,_100k_1m,no,yes,no,no,targeted,no,criminal,no,no,no,yes,yes,yes,internal,medium
+ddos,yes,yes,yes,external,20,no,no,no,yes,PII,no,some,yes,no,no,yes,no,no,no,no,h1_6,no,IDS,no,gt_1m,no,yes,no,no,opportunistic,yes,unknown,yes,yes,no,yes,yes,no,internal,high
+ddos,yes,yes,no,external,10,yes,no,no,no,PCI,no,some,no,yes,no,yes,yes,no,yes,yes,lt_1h,yes,IDS,yes,lt_10k,yes,yes,yes,no,targeted,yes,unknown,no,no,yes,yes,yes,no,internal,high
+malware,yes,no,no,external,100,yes,yes,yes,yes,PHI,yes,widespread,yes,no,no,no,yes,no,yes,no,gt_24h,yes,none,no,gt_1m,yes,no,yes,no,opportunistic,no,unknown,no,no,yes,yes,no,no,internal,critical
+ddos,no,no,yes,external,200,no,yes,no,yes,PHI,no,some,no,no,yes,yes,yes,yes,no,no,h1_6,no,none,no,lt_10k,yes,no,yes,no,targeted,no,insider,no,no,no,no,no,no,external,critical
+insider,no,yes,yes,unknown,5,no,yes,yes,yes,PII,no,some,no,yes,yes,no,yes,no,yes,no,lt_1h,yes,EDR,yes,lt_10k,no,yes,no,yes,targeted,no,unknown,no,no,no,yes,yes,no,external,critical
+phishing,yes,no,no,internal,50,yes,yes,yes,no,none,yes,none,no,yes,no,no,no,no,no,no,lt_1h,yes,IDS,yes,_100k_1m,yes,yes,yes,yes,targeted,yes,state,no,no,no,no,yes,yes,external,medium
+supply_chain,no,no,yes,unknown,5,no,yes,no,yes,trade_secrets,yes,widespread,yes,no,yes,yes,yes,yes,no,no,gt_24h,yes,none,no,gt_1m,no,no,no,yes,targeted,no,insider,no,yes,yes,yes,yes,no,internal,critical
+ransomware,no,no,no,internal,50,no,no,yes,no,PHI,no,some,no,yes,yes,no,no,no,no,no,lt_1h,no,SOC,no,_100k_1m,no,yes,no,yes,opportunistic,no,state,yes,no,no,no,yes,yes,external,critical
+malware,yes,no,no,unknown,20,yes,yes,yes,yes,PHI,yes,widespread,no,yes,yes,yes,no,yes,yes,no,h6_24,no,none,no,gt_1m,yes,no,yes,no,targeted,yes,state,no,no,no,no,yes,no,external,critical
+malware,no,yes,no,unknown,20,no,no,no,no,PHI,yes,widespread,yes,no,yes,no,yes,no,no,no,gt_24h,yes,none,yes,_10k_100k,no,yes,no,yes,opportunistic,yes,criminal,no,yes,yes,no,no,no,external,high
+supply_chain,yes,no,no,external,100,no,yes,yes,yes,PHI,yes,widespread,yes,no,yes,yes,no,yes,no,yes,lt_1h,no,SOC,no,_100k_1m,no,no,yes,yes,opportunistic,yes,criminal,yes,yes,no,yes,no,yes,internal,critical
+ddos,no,no,no,unknown,1,no,no,yes,yes,PCI,no,widespread,no,no,no,no,no,yes,no,no,lt_1h,yes,none,no,_100k_1m,no,yes,no,no,targeted,yes,unknown,no,yes,no,yes,yes,no,internal,high
+supply_chain,yes,yes,no,external,1,no,yes,yes,no,PHI,no,none,yes,yes,no,no,yes,no,no,no,h6_24,yes,none,yes,_10k_100k,yes,no,no,yes,opportunistic,yes,insider,yes,no,no,no,no,no,internal,medium
+supply_chain,yes,no,yes,unknown,50,no,yes,yes,no,PHI,no,none,yes,yes,yes,no,no,yes,yes,yes,h1_6,no,none,no,gt_1m,yes,no,yes,no,opportunistic,no,state,no,yes,no,no,yes,no,internal,high
+supply_chain,no,no,yes,external,10,yes,yes,no,yes,PII,yes,none,no,yes,yes,yes,yes,yes,yes,yes,h6_24,yes,SOC,no,_10k_100k,yes,no,yes,yes,targeted,yes,state,no,yes,no,yes,yes,no,internal,critical
+ransomware,no,yes,yes,external,20,no,yes,no,yes,trade_secrets,yes,widespread,no,no,yes,yes,no,no,no,yes,gt_24h,no,SOC,yes,_100k_1m,yes,yes,yes,no,opportunistic,no,insider,no,no,yes,yes,yes,no,external,high
+ransomware,no,no,no,external,20,yes,no,no,no,PHI,no,none,no,yes,yes,yes,yes,no,yes,no,h1_6,yes,EDR,yes,gt_1m,no,no,yes,no,opportunistic,no,state,yes,yes,no,yes,yes,no,external,high
+phishing,no,yes,no,unknown,200,yes,no,yes,yes,PHI,no,some,no,yes,yes,yes,no,yes,yes,yes,lt_1h,yes,none,no,gt_1m,no,yes,no,no,opportunistic,yes,state,yes,yes,yes,yes,no,no,external,high
+ddos,no,no,no,internal,200,yes,no,no,yes,PHI,no,widespread,no,yes,yes,no,yes,yes,yes,no,h1_6,yes,EDR,no,_100k_1m,yes,yes,no,no,targeted,yes,unknown,yes,no,yes,no,yes,no,internal,critical
+ddos,yes,no,no,unknown,20,no,no,yes,no,none,no,none,no,no,yes,no,yes,yes,no,no,lt_1h,no,EDR,no,_10k_100k,no,yes,yes,yes,targeted,no,insider,yes,yes,yes,yes,no,yes,internal,medium
+malware,yes,yes,yes,unknown,20,no,no,no,no,PII,no,none,no,no,no,no,yes,no,yes,no,gt_24h,no,SOC,yes,_100k_1m,no,yes,yes,no,opportunistic,yes,unknown,yes,no,no,yes,yes,no,internal,critical
+insider,yes,yes,yes,internal,100,no,no,yes,no,PHI,no,some,no,no,yes,no,yes,no,yes,no,h6_24,no,IDS,no,lt_10k,yes,no,no,no,targeted,yes,insider,no,no,yes,yes,no,no,internal,critical
+insider,no,yes,yes,external,200,no,yes,yes,yes,PII,yes,some,yes,yes,no,yes,no,yes,yes,yes,h1_6,no,SOC,no,_100k_1m,yes,no,no,no,targeted,yes,insider,no,yes,no,no,no,no,external,critical
+malware,no,yes,yes,unknown,5,no,yes,no,no,trade_secrets,yes,widespread,yes,no,yes,yes,no,no,yes,no,lt_1h,yes,none,no,lt_10k,no,yes,no,no,targeted,no,state,no,yes,yes,no,yes,no,internal,high
+ransomware,yes,no,no,unknown,200,yes,no,no,yes,none,yes,some,yes,yes,no,yes,no,yes,no,yes,lt_1h,yes,none,no,lt_10k,yes,no,yes,yes,targeted,no,unknown,yes,no,yes,no,yes,yes,external,critical
+phishing,yes,no,no,internal,100,no,no,no,yes,PHI,yes,some,yes,yes,no,yes,yes,no,no,yes,gt_24h,no,IDS,yes,lt_10k,no,yes,no,yes,targeted,yes,state,no,no,no,no,no,yes,internal,critical
+insider,no,yes,no,external,1,no,no,no,no,PCI,no,none,no,no,no,no,yes,no,yes,no,h1_6,no,EDR,yes,lt_10k,no,no,no,no,opportunistic,yes,unknown,no,no,yes,no,no,no,internal,high
+phishing,no,no,yes,internal,5,no,yes,yes,yes,PII,no,some,no,yes,yes,no,no,no,no,yes,h1_6,no,none,no,_100k_1m,yes,yes,yes,yes,opportunistic,no,state,no,no,no,yes,no,no,internal,high
+phishing,yes,yes,no,internal,100,no,yes,no,no,none,no,some,yes,yes,no,yes,yes,yes,yes,yes,gt_24h,yes,EDR,no,gt_1m,yes,yes,yes,no,opportunistic,no,unknown,no,yes,yes,no,yes,no,external,critical
+supply_chain,no,yes,yes,internal,20,yes,yes,yes,no,PII,yes,some,yes,no,no,yes,no,yes,no,yes,h6_24,yes,IDS,yes,_10k_100k,no,yes,yes,yes,targeted,no,criminal,no,yes,no,no,no,no,internal,high
+supply_chain,no,no,no,internal,100,yes,yes,no,no,PCI,no,none,no,yes,no,no,no,no,yes,no,lt_1h,no,IDS,no,lt_10k,no,no,yes,yes,targeted,yes,insider,no,no,yes,yes,no,no,internal,high
+ransomware,no,no,no,external,20,yes,yes,no,no,PII,yes,widespread,no,yes,yes,no,no,no,no,yes,lt_1h,no,IDS,no,_100k_1m,no,no,yes,no,targeted,yes,insider,no,yes,no,no,no,yes,internal,critical
+phishing,no,no,no,unknown,10,yes,yes,no,yes,none,yes,none,no,no,no,yes,yes,no,no,yes,gt_24h,no,EDR,no,_100k_1m,no,yes,no,no,targeted,no,insider,yes,no,no,yes,yes,no,internal,high
+malware,no,yes,yes,internal,50,yes,yes,yes,no,PHI,no,none,no,yes,no,no,yes,yes,yes,no,gt_24h,no,EDR,yes,gt_1m,no,no,no,no,targeted,yes,insider,no,yes,no,no,yes,no,external,critical
+ddos,no,no,no,internal,50,no,no,no,yes,PHI,yes,some,yes,no,no,no,no,yes,yes,no,h6_24,yes,SOC,yes,_10k_100k,yes,yes,yes,yes,targeted,no,insider,no,yes,yes,yes,yes,no,external,high
+ddos,yes,no,no,external,100,yes,yes,yes,yes,PII,no,none,yes,no,no,yes,no,yes,yes,no,lt_1h,no,EDR,no,gt_1m,yes,no,no,yes,targeted,no,criminal,no,no,yes,yes,no,no,internal,high
+ransomware,no,no,no,internal,20,yes,yes,yes,no,PHI,yes,none,no,no,yes,no,no,no,no,yes,h6_24,no,IDS,yes,lt_10k,no,no,yes,no,opportunistic,yes,insider,no,yes,yes,yes,no,yes,external,high
+supply_chain,no,no,no,unknown,200,yes,yes,yes,no,trade_secrets,no,none,yes,yes,yes,yes,yes,no,no,yes,h1_6,no,SOC,no,lt_10k,no,yes,no,no,targeted,no,insider,yes,no,no,yes,yes,yes,internal,critical
+ddos,no,yes,yes,internal,20,yes,no,no,yes,PII,no,some,no,no,no,no,yes,yes,no,yes,h1_6,no,IDS,yes,lt_10k,yes,no,no,no,opportunistic,yes,criminal,no,no,yes,no,yes,yes,internal,critical
+supply_chain,no,yes,yes,internal,1,yes,yes,no,yes,PII,yes,some,no,yes,yes,yes,yes,no,yes,no,h6_24,yes,EDR,yes,_10k_100k,no,no,no,yes,targeted,no,unknown,yes,no,no,no,no,no,internal,critical
+insider,no,yes,no,internal,200,yes,no,yes,no,none,no,some,yes,no,yes,no,yes,no,yes,no,h6_24,yes,IDS,yes,_100k_1m,no,yes,yes,yes,targeted,no,criminal,no,no,yes,yes,yes,yes,external,critical
+ransomware,yes,no,yes,unknown,10,no,no,no,no,PHI,no,some,no,no,yes,no,no,yes,no,no,gt_24h,yes,IDS,yes,lt_10k,no,no,no,yes,targeted,no,criminal,no,yes,no,no,no,no,external,critical
+ddos,yes,no,yes,internal,100,no,yes,yes,yes,none,yes,none,no,yes,yes,yes,yes,yes,yes,no,h6_24,yes,none,no,lt_10k,yes,no,yes,yes,opportunistic,no,state,no,yes,yes,yes,yes,yes,internal,critical
+malware,no,no,no,external,1,no,no,no,yes,PII,no,widespread,yes,yes,yes,no,no,no,no,yes,lt_1h,yes,SOC,no,gt_1m,no,yes,yes,yes,targeted,no,insider,yes,yes,no,yes,yes,no,internal,medium
+ransomware,yes,no,yes,external,5,yes,no,no,no,PII,yes,widespread,no,yes,yes,no,yes,yes,no,no,h6_24,yes,EDR,no,gt_1m,yes,no,no,no,targeted,no,state,no,yes,yes,yes,no,yes,external,critical
+supply_chain,yes,no,no,external,1,yes,yes,no,no,PHI,no,none,yes,yes,yes,no,no,no,yes,yes,lt_1h,no,SOC,no,gt_1m,yes,no,no,no,targeted,yes,criminal,no,yes,yes,no,no,no,external,high
+ransomware,yes,yes,no,external,20,no,no,yes,no,PHI,yes,widespread,no,yes,no,yes,yes,no,yes,no,h6_24,no,EDR,no,_100k_1m,no,yes,no,no,targeted,no,insider,yes,no,no,no,no,yes,external,critical
+ddos,no,no,no,internal,50,yes,yes,yes,no,PII,no,some,yes,no,no,yes,no,yes,no,yes,gt_24h,no,SOC,no,gt_1m,no,no,yes,no,targeted,yes,criminal,no,yes,yes,no,no,no,internal,high
+phishing,yes,no,yes,unknown,100,yes,no,no,no,PCI,yes,some,yes,no,yes,no,no,yes,yes,yes,h6_24,no,EDR,no,_10k_100k,no,no,no,yes,opportunistic,no,insider,yes,no,yes,yes,yes,no,internal,high
+supply_chain,yes,yes,yes,unknown,5,no,no,no,yes,PCI,yes,none,no,no,yes,yes,no,no,no,yes,h1_6,yes,EDR,yes,lt_10k,yes,no,no,yes,opportunistic,yes,insider,no,no,no,no,yes,no,external,high
+ddos,yes,no,yes,unknown,5,no,yes,yes,no,none,yes,some,yes,no,no,yes,no,no,yes,no,h1_6,yes,none,no,_10k_100k,yes,no,no,yes,opportunistic,yes,unknown,yes,yes,no,no,no,no,external,high
+supply_chain,no,no,yes,internal,50,yes,yes,no,yes,PHI,yes,widespread,no,yes,no,no,yes,yes,no,no,lt_1h,no,IDS,no,lt_10k,yes,no,yes,no,opportunistic,no,state,no,yes,yes,yes,no,no,internal,critical
+malware,yes,yes,yes,internal,50,no,no,yes,no,PHI,no,widespread,no,yes,yes,no,yes,no,yes,yes,h1_6,yes,EDR,yes,gt_1m,no,yes,no,no,opportunistic,no,state,yes,no,no,no,no,no,external,critical
+malware,yes,yes,no,unknown,100,no,yes,no,yes,PCI,yes,some,no,no,no,no,yes,no,no,yes,lt_1h,yes,none,yes,lt_10k,yes,no,no,yes,opportunistic,yes,criminal,no,yes,no,yes,no,no,internal,critical
+insider,yes,yes,no,unknown,10,yes,no,yes,yes,none,yes,some,yes,yes,yes,no,yes,yes,no,yes,gt_24h,yes,none,yes,_10k_100k,no,yes,yes,yes,opportunistic,no,insider,yes,no,yes,yes,yes,yes,internal,high
+ddos,no,yes,yes,external,50,no,yes,yes,yes,PII,yes,widespread,no,no,no,no,yes,yes,no,yes,h1_6,no,SOC,no,_10k_100k,yes,no,no,yes,targeted,no,unknown,yes,yes,no,yes,yes,no,external,critical
+ransomware,no,no,no,unknown,100,yes,no,yes,yes,trade_secrets,yes,none,no,yes,yes,yes,no,no,no,no,gt_24h,yes,IDS,no,lt_10k,no,yes,yes,yes,opportunistic,no,state,no,no,yes,yes,yes,yes,external,high
+phishing,no,yes,no,unknown,100,yes,yes,yes,yes,none,yes,some,no,no,yes,no,yes,no,yes,yes,h6_24,no,EDR,yes,_100k_1m,yes,no,no,no,targeted,no,criminal,no,yes,no,yes,yes,yes,internal,critical
+phishing,yes,yes,yes,external,10,no,yes,yes,yes,trade_secrets,no,none,no,yes,no,no,no,yes,no,yes,lt_1h,yes,IDS,yes,gt_1m,yes,no,no,no,opportunistic,yes,unknown,yes,no,yes,no,no,yes,external,high
+insider,no,yes,yes,internal,1,no,yes,yes,no,none,no,none,no,no,yes,yes,yes,no,no,yes,h1_6,no,SOC,yes,_10k_100k,no,no,no,yes,targeted,yes,unknown,yes,yes,no,yes,yes,no,external,critical
+insider,no,no,no,external,10,yes,yes,yes,yes,trade_secrets,yes,none,yes,yes,no,no,no,no,yes,no,h1_6,no,EDR,no,_100k_1m,yes,yes,yes,no,targeted,yes,insider,yes,yes,yes,no,no,yes,external,high
+insider,yes,yes,no,external,50,yes,yes,no,yes,PII,yes,none,yes,yes,yes,yes,no,no,yes,no,lt_1h,yes,SOC,yes,gt_1m,yes,yes,no,yes,targeted,no,state,yes,no,no,no,yes,no,external,critical
+ransomware,no,yes,yes,external,10,no,yes,yes,yes,PHI,no,some,no,yes,yes,no,no,yes,no,yes,h1_6,yes,none,no,gt_1m,no,no,no,no,opportunistic,yes,state,no,yes,yes,no,yes,no,external,critical
+malware,yes,yes,yes,internal,100,yes,no,yes,yes,trade_secrets,no,some,yes,yes,yes,no,no,yes,no,yes,h1_6,no,EDR,yes,gt_1m,yes,yes,yes,yes,targeted,yes,unknown,yes,no,yes,yes,no,yes,external,high
+phishing,yes,yes,yes,internal,200,no,yes,no,no,trade_secrets,yes,some,no,no,yes,yes,no,no,no,yes,h6_24,yes,IDS,no,_100k_1m,no,yes,yes,yes,opportunistic,yes,criminal,no,yes,yes,no,yes,no,internal,high
+ransomware,no,no,yes,unknown,1,no,no,yes,no,PII,yes,widespread,yes,no,no,yes,yes,yes,no,no,gt_24h,yes,none,no,gt_1m,no,no,yes,no,targeted,yes,unknown,yes,yes,no,yes,no,no,internal,critical
+phishing,no,yes,no,internal,100,yes,yes,no,no,none,no,widespread,yes,no,yes,yes,yes,no,yes,yes,gt_24h,no,EDR,no,_10k_100k,yes,yes,no,no,targeted,yes,insider,yes,no,yes,no,no,yes,internal,critical
+phishing,yes,yes,no,internal,20,yes,no,no,no,PCI,no,none,no,yes,no,no,no,yes,no,yes,h6_24,no,none,no,_10k_100k,no,yes,yes,yes,targeted,no,unknown,yes,yes,no,no,no,yes,external,medium
+insider,yes,no,yes,unknown,50,yes,yes,no,yes,PII,yes,none,yes,yes,no,yes,no,yes,yes,no,h6_24,yes,SOC,no,gt_1m,no,no,no,yes,opportunistic,yes,unknown,yes,yes,yes,yes,yes,no,external,critical
+ddos,no,no,no,unknown,50,no,yes,yes,no,PCI,yes,widespread,no,yes,no,no,yes,yes,no,no,h6_24,yes,EDR,no,_100k_1m,no,no,yes,yes,targeted,no,unknown,no,no,no,yes,yes,no,internal,critical
+ddos,no,no,yes,unknown,200,yes,yes,no,no,PII,yes,none,yes,yes,yes,yes,yes,no,yes,no,h1_6,no,EDR,no,gt_1m,yes,yes,yes,no,opportunistic,no,criminal,no,no,no,yes,no,yes,external,critical
+phishing,no,yes,yes,unknown,200,yes,yes,yes,yes,PHI,no,widespread,yes,yes,no,yes,yes,yes,yes,no,h6_24,no,none,no,_100k_1m,no,no,yes,no,opportunistic,no,state,yes,no,no,no,yes,no,internal,critical
+insider,no,no,no,external,100,no,yes,yes,yes,none,no,widespread,no,yes,yes,no,no,no,no,no,gt_24h,yes,IDS,no,_10k_100k,no,no,no,yes,targeted,no,state,no,yes,no,yes,no,yes,internal,high
+insider,yes,no,no,external,10,no,no,no,yes,PCI,yes,widespread,yes,no,yes,yes,no,no,no,yes,h1_6,yes,IDS,no,gt_1m,no,yes,no,yes,targeted,no,insider,yes,no,yes,yes,no,no,internal,critical
+ransomware,yes,no,yes,internal,50,no,no,no,no,PCI,no,none,yes,yes,no,yes,no,yes,yes,yes,h1_6,yes,EDR,no,_10k_100k,yes,no,no,yes,targeted,yes,insider,no,no,no,no,yes,no,external,high
+insider,yes,yes,no,internal,5,yes,yes,yes,yes,trade_secrets,yes,none,no,yes,no,no,yes,yes,yes,yes,lt_1h,yes,none,no,gt_1m,yes,no,no,yes,targeted,yes,insider,no,yes,no,yes,no,yes,internal,high
+insider,yes,yes,no,internal,50,yes,no,yes,no,PCI,no,none,yes,no,yes,no,no,yes,yes,yes,lt_1h,yes,none,yes,lt_10k,yes,yes,no,yes,opportunistic,no,insider,no,yes,yes,yes,yes,no,external,high
+supply_chain,no,no,yes,internal,200,yes,yes,yes,yes,PHI,no,some,no,yes,no,no,yes,yes,no,no,gt_24h,no,none,no,gt_1m,yes,yes,yes,yes,targeted,yes,unknown,no,no,yes,no,no,yes,internal,critical
+ddos,no,yes,no,external,1,yes,no,no,yes,trade_secrets,yes,widespread,no,yes,no,yes,no,no,no,yes,lt_1h,yes,IDS,no,gt_1m,yes,yes,no,no,targeted,no,insider,yes,yes,no,no,yes,yes,external,high
+ddos,no,yes,no,external,10,yes,no,yes,yes,PCI,no,none,yes,yes,no,yes,no,no,no,yes,h1_6,no,EDR,no,_100k_1m,no,yes,yes,yes,targeted,no,insider,no,no,yes,yes,yes,no,internal,high
+supply_chain,no,yes,no,unknown,5,yes,yes,no,yes,PCI,yes,widespread,no,yes,no,yes,yes,no,no,yes,gt_24h,yes,SOC,no,gt_1m,yes,yes,yes,yes,opportunistic,no,unknown,no,yes,no,no,no,no,external,critical
+ransomware,yes,no,no,unknown,50,no,yes,yes,yes,trade_secrets,no,widespread,no,yes,yes,no,yes,no,no,no,h6_24,no,SOC,yes,lt_10k,no,yes,yes,yes,targeted,no,criminal,no,no,yes,yes,no,yes,internal,critical
+insider,no,yes,yes,unknown,100,no,yes,no,yes,PCI,no,some,no,yes,yes,no,yes,no,yes,no,h1_6,yes,EDR,no,_10k_100k,yes,yes,yes,yes,opportunistic,yes,unknown,no,no,yes,yes,no,yes,external,critical
+ddos,yes,yes,yes,external,50,yes,no,no,no,none,no,widespread,yes,yes,yes,yes,no,no,yes,no,h1_6,yes,EDR,no,_100k_1m,no,yes,no,yes,targeted,no,unknown,yes,yes,yes,no,no,yes,external,high
+insider,no,yes,no,unknown,200,no,no,yes,no,PII,no,widespread,yes,yes,yes,yes,yes,yes,yes,no,lt_1h,yes,none,yes,_10k_100k,yes,no,no,yes,targeted,yes,state,yes,no,yes,yes,no,no,external,critical
+ddos,no,no,no,internal,20,yes,yes,yes,yes,none,no,widespread,yes,no,no,yes,no,no,no,no,lt_1h,no,IDS,yes,_10k_100k,no,no,yes,no,opportunistic,yes,criminal,yes,yes,yes,no,yes,no,internal,high
+supply_chain,no,yes,no,unknown,200,yes,yes,yes,yes,trade_secrets,no,none,yes,yes,yes,no,yes,no,yes,no,lt_1h,yes,none,no,_100k_1m,yes,yes,yes,no,targeted,yes,insider,no,no,no,no,yes,no,external,critical
+ddos,yes,yes,no,internal,200,yes,no,no,no,PII,no,some,no,no,no,no,no,yes,yes,yes,h6_24,yes,IDS,no,lt_10k,yes,yes,yes,no,targeted,yes,insider,no,yes,no,no,yes,no,internal,high
+ddos,yes,no,no,unknown,1,yes,yes,yes,no,PII,yes,widespread,yes,no,no,yes,yes,no,yes,yes,h6_24,no,IDS,yes,_10k_100k,no,no,no,no,targeted,yes,insider,yes,no,no,yes,no,no,external,high
+malware,yes,no,no,internal,50,no,no,no,no,PCI,yes,widespread,yes,no,yes,yes,yes,no,yes,yes,h1_6,yes,EDR,yes,_10k_100k,no,no,yes,no,opportunistic,no,criminal,yes,no,yes,yes,yes,yes,internal,high
+ransomware,yes,yes,yes,internal,10,yes,no,yes,no,none,yes,some,no,no,yes,yes,no,yes,yes,no,h1_6,no,none,yes,_10k_100k,no,no,yes,yes,targeted,yes,unknown,yes,yes,yes,no,yes,yes,internal,critical
+ddos,yes,yes,no,unknown,20,no,yes,no,yes,PCI,no,some,yes,no,yes,no,no,yes,yes,no,gt_24h,no,IDS,yes,lt_10k,yes,yes,no,yes,opportunistic,no,insider,yes,yes,no,no,no,no,external,high
+malware,no,no,yes,external,50,no,yes,no,no,PHI,no,widespread,no,no,yes,yes,yes,no,yes,yes,h1_6,no,EDR,yes,_10k_100k,no,yes,yes,yes,opportunistic,no,state,yes,no,yes,no,yes,yes,external,critical
+ddos,no,yes,yes,unknown,20,no,yes,yes,no,PII,yes,widespread,yes,yes,yes,no,yes,yes,yes,yes,h6_24,no,EDR,no,gt_1m,yes,yes,yes,yes,opportunistic,no,insider,no,yes,yes,no,no,yes,external,critical
+ransomware,no,yes,yes,unknown,10,no,yes,no,no,PCI,no,widespread,no,yes,no,no,no,yes,no,yes,h6_24,yes,none,yes,_10k_100k,no,no,no,yes,opportunistic,yes,insider,yes,no,no,yes,yes,no,external,critical
+insider,yes,no,yes,unknown,100,yes,no,yes,yes,PII,no,none,yes,yes,yes,no,yes,yes,yes,yes,gt_24h,yes,SOC,no,_100k_1m,no,no,no,no,targeted,no,unknown,yes,yes,yes,no,no,yes,external,critical
+ddos,yes,no,yes,unknown,50,no,no,yes,yes,PII,no,widespread,yes,no,no,no,yes,no,yes,no,gt_24h,no,EDR,yes,gt_1m,no,yes,no,no,opportunistic,no,insider,no,yes,yes,yes,yes,no,internal,critical
+malware,no,no,yes,internal,200,yes,no,yes,yes,PCI,no,none,no,no,no,no,yes,no,yes,yes,lt_1h,yes,EDR,no,lt_10k,no,no,no,no,opportunistic,no,insider,yes,no,yes,no,yes,yes,external,critical
+insider,no,no,no,internal,20,no,no,yes,yes,PHI,no,widespread,no,yes,yes,yes,no,yes,no,no,h6_24,no,none,no,gt_1m,no,no,no,yes,targeted,yes,criminal,yes,no,yes,yes,yes,no,internal,high
+phishing,yes,no,yes,internal,200,no,yes,yes,no,trade_secrets,yes,none,no,no,yes,yes,no,no,yes,yes,h1_6,yes,SOC,no,_100k_1m,no,no,no,no,targeted,yes,unknown,no,no,no,no,yes,yes,external,high
+insider,no,no,no,internal,10,yes,yes,yes,no,PHI,no,widespread,yes,no,no,no,yes,no,no,yes,lt_1h,no,IDS,no,gt_1m,no,yes,yes,no,opportunistic,yes,insider,yes,no,yes,no,no,no,external,medium
+ransomware,yes,yes,yes,external,1,no,no,no,no,PII,no,none,yes,yes,yes,yes,yes,no,no,yes,gt_24h,yes,IDS,yes,_10k_100k,yes,no,yes,no,opportunistic,no,unknown,no,no,yes,no,yes,yes,internal,critical
+insider,no,yes,no,internal,5,no,no,yes,yes,PII,no,some,yes,yes,yes,no,yes,yes,no,no,h6_24,no,IDS,yes,lt_10k,no,no,no,yes,opportunistic,yes,criminal,yes,yes,no,no,yes,yes,external,high
+malware,yes,no,yes,internal,1,no,yes,no,yes,PII,yes,some,yes,no,yes,yes,no,yes,yes,yes,gt_24h,yes,EDR,no,gt_1m,yes,yes,no,no,targeted,no,state,no,no,no,no,yes,yes,external,critical
+insider,no,no,yes,internal,50,yes,no,no,no,trade_secrets,no,some,yes,no,yes,yes,no,yes,no,yes,gt_24h,yes,none,yes,_100k_1m,no,no,no,yes,targeted,yes,state,yes,yes,yes,yes,yes,no,internal,high
+phishing,yes,no,no,unknown,50,no,yes,no,yes,trade_secrets,yes,none,yes,no,yes,no,yes,no,no,no,lt_1h,no,SOC,yes,_100k_1m,yes,yes,yes,yes,targeted,no,criminal,yes,yes,yes,no,yes,no,external,high
+supply_chain,no,yes,yes,internal,50,no,no,yes,no,PHI,no,widespread,no,no,no,no,no,yes,yes,no,h6_24,no,none,no,gt_1m,yes,yes,no,yes,targeted,no,state,no,yes,yes,no,yes,no,internal,high
+phishing,yes,no,no,internal,5,no,no,yes,yes,PHI,no,none,no,yes,yes,no,no,yes,no,yes,h6_24,yes,none,yes,lt_10k,no,no,no,no,targeted,yes,state,no,yes,no,yes,no,yes,external,high
